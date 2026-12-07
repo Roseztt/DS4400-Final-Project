@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "data": {
+    "raw_dir": "data/raw",
+    "files": ["adult.data", "adult.test"]
+  },
+  "outputs": {
+    "figures": "outputs/figures",
+    "tables": "outputs/tables",
+    "metrics": "outputs/metrics"
+  }
+}
