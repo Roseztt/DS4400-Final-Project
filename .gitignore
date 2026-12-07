@@ -1,0 +1,11 @@
+# Environment
+.venv/
+
+# Python / Jupyter / pytest caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# macOS
+.DS_Store
