@@ -1,0 +1,15 @@
+feature,type,decision,preparation,reason
+age,numeric,keep,scale,Income tends to rise with age and experience
+workclass,categorical,keep,"fill Missing, one-hot",Type of employer; missing values go with lower income
+fnlwgt,numeric,drop,none,"Census sampling weight, not a trait of the person"
+education,categorical,drop,none,Same information as education-num
+education-num,numeric,keep,scale,Ordered education level
+marital-status,categorical,keep,one-hot,Household situation relates to income
+occupation,categorical,keep,"fill Missing, one-hot",Type of job is closely linked to pay
+relationship,categorical,keep,one-hot,Role in the household relates to income
+race,categorical,drop,none,"Sensitive attribute, excluded for fairness"
+sex,categorical,drop,none,"Sensitive attribute, excluded for fairness"
+capital-gain,numeric,keep,scale,Strong income signal; 99999 kept as a cap
+capital-loss,numeric,keep,scale,A capital loss relates to higher income
+hours-per-week,numeric,keep,scale,Longer hours relate to higher income
+native-country,categorical,keep,"fill Missing, one-hot",Income differs for people born outside the US

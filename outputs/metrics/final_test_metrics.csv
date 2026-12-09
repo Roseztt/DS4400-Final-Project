@@ -1,0 +1,2 @@
+,accuracy,precision,recall,F1,ROC AUC
+logistic regression,0.8061,0.5632,0.8472,0.6766,0.9093
