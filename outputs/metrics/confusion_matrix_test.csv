@@ -1,0 +1,3 @@
+,predicted <=50K,predicted >50K
+actual <=50K,5887,1535
+actual >50K,357,1979

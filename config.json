@@ -1,5 +1,7 @@
 {
   "seed": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
   "data": {
     "raw_dir": "data/raw",
     "files": ["adult.data", "adult.test"]
