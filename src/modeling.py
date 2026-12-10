@@ -17,8 +17,7 @@ DROPPED_FEATURES = ["fnlwgt", "education", "race", "sex"]
 # Categories with fewer than 50 training rows are grouped together
 MIN_CATEGORY_ROWS = 50
 
-# The scores used to compare models.
-# warning if a model never predicts >50K.
+# The scores used to compare models
 SCORING = {
     "f1": make_scorer(f1_score, zero_division=0),
     "precision": make_scorer(precision_score, zero_division=0),
