@@ -18,9 +18,8 @@ DROPPED_FEATURES = ["fnlwgt", "education", "race", "sex"]
 # Categories with fewer than this many training rows are grouped together
 MIN_CATEGORY_ROWS = 50
 
-# The scores used to compare models. zero_division=0 means a model that never
-# predicts >50K (the majority-class rule) scores 0 instead of raising a warning.
-# For every other model these give the same values as scoring="f1" etc.
+# The scores used to compare models. zero_division=0 gives 0 instead of a
+# warning if a model never predicts >50K.
 SCORING = {
     "f1": make_scorer(f1_score, zero_division=0),
     "precision": make_scorer(precision_score, zero_division=0),
@@ -51,22 +50,34 @@ def make_preprocessor():
     ])
 
 
-def _setting_name(key):
-    # "model__class_weight" -> "class_weight"
-    return key.split("__")[-1]
+def setting_name(key):
+    """Remove the "model__" prefix, e.g. "model__class_weight" -> "class_weight"."""
+    parts = key.split("__")
+    return parts[-1]
 
 
 def describe_grid(grid):
     """Write a grid as text, e.g. "C: 0.1, 1, 10; class_weight: None, balanced"."""
-    return "; ".join(
-        _setting_name(key) + ": " + ", ".join(str(value) for value in values)
-        for key, values in grid.items()
-    )
+    descriptions = []
+
+    for key, values in grid.items():
+        value_texts = []
+        for value in values:
+            value_texts.append(str(value))
+
+        descriptions.append(setting_name(key) + ": " + ", ".join(value_texts))
+
+    return "; ".join(descriptions)
 
 
 def describe_best(params):
     """Write the chosen settings as text, e.g. "C = 1, class_weight = balanced"."""
-    return ", ".join(_setting_name(key) + " = " + str(value) for key, value in sorted(params.items()))
+    descriptions = []
+
+    for key in sorted(params):
+        descriptions.append(setting_name(key) + " = " + str(params[key]))
+
+    return ", ".join(descriptions)
 
 
 def cv_compare(models, X, y, cv):

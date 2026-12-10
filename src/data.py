@@ -49,13 +49,17 @@ def read_raw_file(path, skip_first_line=False):
     Spaces after commas are ignored and "?" is read as a missing value.
     The first line of adult.test is a note, not data, so it can be skipped.
     """
+    rows_to_skip = 0
+    if skip_first_line:
+        rows_to_skip = 1
+
     return pd.read_csv(
         path,
         header=None,
         names=COLUMNS,
         skipinitialspace=True,
         na_values="?",
-        skiprows=1 if skip_first_line else 0,
+        skiprows=rows_to_skip,
     )
 
 

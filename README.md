@@ -69,14 +69,17 @@ The tests take a few seconds. They check that:
 |---|---|---|
 | Figure 1 | 2.3 Income groups in the training set | outputs/figures/fig01_income_groups_train.png |
 | Figure 2 | 2.11 Hours worked per week by income group | outputs/figures/fig02_hours_by_income_train.png |
-| Figure 3 | 4.1 PCA | outputs/figures/fig03_pca_variance_train.png |
-| Figure 4 | 4.2 K-means clustering | outputs/figures/fig04_kmeans_choose_k_train.png |
-| Figure 5 | 7.2 Confusion matrix and ROC curve | outputs/figures/fig05_confusion_matrix_roc_test.png |
+| Figure 3 | 2.12 Correlation between the numeric features | outputs/figures/fig03_correlation_numeric_train.png |
+| Figure 4 | 4.1 PCA | outputs/figures/fig04_pca_variance_train.png |
+| Figure 5 | 4.2 K-means clustering | outputs/figures/fig05_kmeans_choose_k_train.png |
+| Figure 6 | 4.2 K-means clustering | outputs/figures/fig06_kmeans_k2_vs_k4_train.png |
+| Figure 7 | 6.4 Compare the tuned models | outputs/figures/fig07_tuned_models_cv_train.png |
+| Figure 8 | 7.2 Confusion matrix and ROC curve | outputs/figures/fig08_confusion_matrix_roc_test.png |
+| Figure 9 | 7.3 Recall for part-time workers and women | outputs/figures/fig09_recall_by_group_test.png |
 | Table 1 | 2.4 Missing values in the training set | outputs/tables/tab01_missing_values_train.csv |
-| Table 2 | 2.12 Feature decisions | outputs/tables/tab02_feature_decisions.csv |
+| Table 2 | 2.13 Feature decisions | outputs/tables/tab02_feature_decisions.csv |
 | Table 3 | 4.2 K-means clustering | outputs/tables/tab03_cluster_profiles_train.csv |
-| Table 4 | Part 5: Compare classification models | outputs/tables/tab04_model_comparison_default_cv.csv |
-| Table 5 | 6.4 Compare the tuned models | outputs/tables/tab05_model_comparison_tuned_cv.csv |
+| Table 4 | 6.4 Compare the tuned models | outputs/tables/tab04_model_comparison_tuned_cv.csv |
 | Test metrics | 7.1 Test metrics | outputs/metrics/final_test_metrics.csv |
 | Confusion matrix counts | 7.2 Confusion matrix and ROC curve | outputs/metrics/confusion_matrix_test.csv |
 | Recall for part-time workers, women and men | 7.3 Recall for part-time workers and women | outputs/metrics/recall_by_group_test.csv |
