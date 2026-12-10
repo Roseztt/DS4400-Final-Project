@@ -1,4 +1,4 @@
-"""Preprocessing pipeline and cross-validation helpers."""
+# Preprocessing pipeline and cross-validation helpers.
 
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -11,14 +11,13 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 NUMERIC_FEATURES = ["age", "education-num", "capital-gain", "capital-loss", "hours-per-week"]
 CATEGORICAL_FEATURES = ["workclass", "marital-status", "occupation", "relationship", "native-country"]
 
-# Columns not listed above (fnlwgt, education, sex, race) are dropped by the
-# ColumnTransformer. Table 2 in the notebook gives the reason for each.
+# fnlwgt, education, sex, race are dropped
 DROPPED_FEATURES = ["fnlwgt", "education", "race", "sex"]
 
-# Categories with fewer than this many training rows are grouped together
+# Categories with fewer than 50 training rows are grouped together
 MIN_CATEGORY_ROWS = 50
 
-# The scores used to compare models. zero_division=0 gives 0 instead of a
+# The scores used to compare models.
 # warning if a model never predicts >50K.
 SCORING = {
     "f1": make_scorer(f1_score, zero_division=0),

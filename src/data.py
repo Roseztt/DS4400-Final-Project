@@ -1,8 +1,4 @@
 """Load, clean and split the UCI Adult data.
-
-The notebook calls these functions one step at a time so it can print what
-each step changes. The tests call load_clean_data() and split_train_test()
-so they check exactly the same steps.
 """
 
 import json
@@ -11,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-# Column names, copied from adult.names (the data files have no header row)
+# Column names are copied from adult.names (the data files have no header row)
 COLUMNS = [
     "age",
     "workclass",

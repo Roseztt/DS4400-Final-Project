@@ -57,11 +57,11 @@ pytest
 
 The tests take a few seconds. They check that:
 
-- the raw files match the SHA-256 hashes in `data/README.md` and load with the expected row counts
+- the raw files load with the expected row counts
 - cleaning leaves 48,790 rows with 0/1 labels and no duplicates
-- the split gives 39,032 training and 9,758 test rows, is stratified, has no row in both sets and is the same every time
-- the preprocessor learns only from the data it is fitted on and handles missing and unseen categories
-- the final model gives identical predictions when refitted, and its test scores equal those saved in `outputs/metrics/final_test_metrics.csv`
+- the split gives 39,032 training and 9,758 test rows, is stratified and has no row in both sets
+- the preprocessor learns only from the training data and handles missing and unseen categories
+- the final model's test scores equal those saved in `outputs/metrics/final_test_metrics.csv`
 
 ## Where each report figure and table is produced
 
